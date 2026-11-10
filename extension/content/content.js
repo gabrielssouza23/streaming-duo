@@ -81,6 +81,8 @@ function handleServerMessage(event) {
       toServer({ type: "join", roomId, name: myName });   // alguém recriou primeiro: entra
     }
   }
+
+  emit("server", msg); // avisa o chat depois que o estado já foi atualizado
 }
 
 let reconnectDelay = 1000;
@@ -119,6 +121,7 @@ function trackLocal(msg) {
 // uma ação minha que foi para a sala vira a nova referência da sala
 function noteLocalSent(msg) {
   roomPlayback = { playing: msg.playing, time: msg.time, at: Date.now() };
+  emit("local", { playing: msg.playing, time: msg.time });
 }
 
 function trackRoom(msg, socket) {
@@ -209,7 +212,27 @@ function leaveRoom() {
     url.searchParams.delete("wp");
     history.replaceState(history.state, "", url);
   }
+
+  emit("left");
 }
+
+// ---------- ponte para o chat (chat.js roda neste mesmo mundo isolado) ----------
+
+const duoEvents = new EventTarget();
+
+function emit(type, detail) {
+  duoEvents.dispatchEvent(new CustomEvent(type, { detail }));
+}
+
+const duoBridge = {
+  on(type, fn) {
+    duoEvents.addEventListener(type, (event) => fn(event.detail));
+  },
+  status: getStatus,
+  sendChat(text) {
+    toServer({ type: "chat", text });
+  },
+};
 
 // ---------- pedidos do popup ----------
 

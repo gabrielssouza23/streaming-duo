@@ -1,0 +1,739 @@
+/* Chat do Streaming Duo (dentro do Shadow DOM). Usa só os tokens de styles/tokens.css. */
+
+/* O host cobre a tela sem bloquear cliques: só o painel e o botão recebem o mouse. */
+:host {
+  all: initial;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--duo-z-top) !important;
+  display: block !important;
+  pointer-events: none !important;
+  contain: layout style !important;
+
+  /* cores por pessoa: o futuro "cor personalizada" só troca estas */
+  --me: var(--duo-blue);
+  --me-text: var(--duo-blue-light);
+  --them: var(--duo-purple-deep);
+  --them-text: var(--duo-purple-light);
+}
+
+/* base tipográfica dentro da sombra: o que a página herda para o host não chega aqui */
+.panel,
+.fab,
+.reactions {
+  color: var(--duo-text);
+  font-family: var(--duo-font);
+  font-size: var(--duo-size-body);
+  font-style: normal;
+  font-weight: var(--duo-weight-regular);
+  line-height: var(--duo-leading-normal);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+p,
+ol {
+  margin: 0;
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--duo-selection);
+  color: var(--duo-text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: var(--duo-icon);
+  height: var(--duo-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--duo-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sm {
+  width: var(--duo-icon-sm);
+  height: var(--duo-icon-sm);
+}
+
+.icon-xs {
+  width: var(--duo-space-3);
+  height: var(--duo-space-3);
+  stroke-width: 2;
+}
+
+/* ---------- Camada de reações (futuro): por cima do vídeo, fora do painel ---------- */
+
+.reactions {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+:host([data-open="true"][data-mode="side"]) .reactions {
+  right: var(--panel-w, var(--duo-chat-w));
+}
+
+/* ---------- Painel ---------- */
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--duo-chat-w);
+  border-left: 1px solid var(--duo-border);
+  background: var(--duo-bg);
+  font-size: var(--duo-size-body);
+  line-height: var(--duo-leading-normal);
+  pointer-events: auto;
+  transition:
+    transform var(--duo-dur-slow) var(--duo-ease-out),
+    visibility 0s linear 0s;
+}
+
+@media (max-width: 1100px) {
+  .panel {
+    width: var(--duo-chat-w-narrow);
+  }
+}
+
+/* fora do player (ou janela estreita) o painel flutua por cima */
+:host([data-mode="overlay"]) .panel {
+  box-shadow: var(--duo-shadow-float);
+}
+
+:host([data-open="false"]) .panel {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--duo-dur-slow) var(--duo-ease-out),
+    visibility 0s linear var(--duo-dur-slow);
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--duo-space-3);
+  padding: var(--duo-space-3) var(--duo-space-2) var(--duo-space-3) var(--duo-space-4);
+  border-bottom: 1px solid var(--duo-border);
+}
+
+.head-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  overflow: hidden;
+  font-size: var(--duo-size-body-lg);
+  font-weight: var(--duo-weight-extrabold);
+  line-height: var(--duo-leading-snug);
+  letter-spacing: var(--duo-tracking-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room {
+  color: var(--duo-purple-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  overflow: hidden;
+  color: var(--duo-text-2);
+  font-size: var(--duo-size-caption);
+  font-weight: var(--duo-weight-medium);
+  line-height: var(--duo-leading-snug);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status[data-state="offline"],
+.status[data-state="held"],
+.status[data-state="drift"] {
+  color: var(--duo-yellow-light);
+}
+
+.status[data-state="copied"] {
+  color: var(--duo-blue-light);
+}
+
+.head-actions {
+  display: flex;
+  flex: none;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: var(--duo-hit);
+  height: var(--duo-hit);
+  padding: 0;
+  border: 0;
+  border-radius: var(--duo-radius-md);
+  background: none;
+  color: var(--duo-text-2);
+  cursor: pointer;
+  transition:
+    background-color var(--duo-dur-fast) var(--duo-ease-out),
+    color var(--duo-dur-fast) var(--duo-ease-out);
+}
+
+.icon-btn:hover {
+  background: var(--duo-surface-2);
+  color: var(--duo-text);
+}
+
+.icon-btn:focus-visible,
+.send:focus-visible,
+.jump:focus-visible,
+.fab:focus-visible {
+  outline: none;
+  box-shadow: var(--duo-focus-ring);
+}
+
+.icon-btn[data-copied="true"] {
+  color: var(--duo-blue-light);
+}
+
+/* ---------- Medidor de sobreposição (azul = você, roxo = a sala) ---------- */
+
+.meter {
+  flex: none;
+  width: 44px;
+  height: 22px;
+  overflow: visible;
+}
+
+.meter circle {
+  transition:
+    cx var(--duo-dur-slow) var(--duo-ease-out),
+    opacity var(--duo-dur) var(--duo-ease-out);
+}
+
+.meter .meter-me {
+  cx: 23px;
+  fill: var(--duo-blue);
+}
+
+.meter .meter-you {
+  cx: 33px;
+  fill: var(--duo-purple);
+}
+
+.meter .meter-lens {
+  fill: var(--duo-overlap);
+}
+
+.meter-play {
+  fill: var(--duo-yellow);
+  stroke: var(--duo-yellow);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: opacity var(--duo-dur) var(--duo-ease-out);
+}
+
+.meter[data-state="drift"] .meter-me {
+  cx: var(--meter-me-x);
+}
+
+.meter[data-state="drift"] .meter-you {
+  cx: var(--meter-you-x);
+}
+
+.meter[data-state="drift"] .meter-play,
+.meter[data-state="waiting"] .meter-play,
+.meter[data-state="held"] .meter-play,
+.meter[data-state="offline"] .meter-play {
+  opacity: 0;
+}
+
+.meter[data-state="waiting"] .meter-me,
+.meter[data-state="held"] .meter-me {
+  cx: 21px;
+}
+
+.meter[data-state="waiting"] .meter-you,
+.meter[data-state="held"] .meter-you {
+  cx: 35px;
+}
+
+.meter[data-state="waiting"] .meter-you {
+  opacity: 0.45;
+}
+
+.meter[data-state="offline"] .meter-me {
+  cx: 16px;
+  opacity: 0.45;
+}
+
+.meter[data-state="offline"] .meter-you {
+  cx: 40px;
+  opacity: 0.45;
+}
+
+/* ---------- Conversa ---------- */
+
+.log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--duo-space-1);
+  min-height: 0;
+  padding: var(--duo-space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--duo-scrollbar) transparent;
+}
+
+.intro {
+  margin-bottom: var(--duo-space-3);
+  color: var(--duo-text-2);
+  font-size: var(--duo-size-caption);
+  line-height: var(--duo-leading-snug);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* mensagens */
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--duo-space-1);
+  max-width: 85%;
+  margin-top: var(--duo-space-3);
+  animation: rise var(--duo-dur) var(--duo-ease-out);
+}
+
+.msg-cont {
+  margin-top: 0;
+}
+
+.msg[data-who="me"] {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--duo-space-2);
+  padding: 0 var(--duo-space-1);
+  font-size: var(--duo-size-caption);
+  line-height: var(--duo-leading-snug);
+}
+
+.msg-name {
+  overflow: hidden;
+  max-width: 200px;
+  color: var(--them-text);
+  font-weight: var(--duo-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msg[data-who="me"] .msg-name {
+  color: var(--me-text);
+}
+
+.msg-time {
+  color: var(--duo-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.msg-bubble {
+  padding: var(--duo-space-2) var(--duo-space-3);
+  border-radius: var(--duo-radius-xs) var(--duo-radius-lg) var(--duo-radius-lg) var(--duo-radius-lg);
+  background: var(--them);
+  color: var(--duo-text);
+  font-size: var(--duo-size-body);
+  line-height: var(--duo-leading-snug);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg-cont .msg-bubble {
+  border-radius: var(--duo-radius-lg);
+}
+
+.msg[data-who="me"] .msg-bubble {
+  border-radius: var(--duo-radius-lg) var(--duo-radius-xs) var(--duo-radius-lg) var(--duo-radius-lg);
+  background: var(--me);
+  color: var(--duo-on-color);
+}
+
+.msg[data-who="me"].msg-cont .msg-bubble {
+  border-radius: var(--duo-radius-lg);
+}
+
+.msg-bubble::selection,
+.msg-bubble *::selection {
+  background: var(--duo-on-color);
+  color: var(--duo-bg);
+}
+
+/* eventos da sala: divisórias discretas no meio da conversa */
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: var(--duo-space-3);
+  margin: var(--duo-space-2) 0;
+  color: var(--duo-text-2);
+  font-size: var(--duo-size-caption);
+  line-height: var(--duo-leading-snug);
+  animation: rise var(--duo-dur) var(--duo-ease-out);
+}
+
+.event::before,
+.event::after {
+  content: "";
+  flex: 1;
+  min-width: var(--duo-space-4);
+  height: 1px;
+  background: var(--duo-border);
+}
+
+.event-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--duo-space-1);
+  max-width: 80%;
+  text-align: center;
+}
+
+.event-text .who {
+  font-weight: var(--duo-weight-bold);
+}
+
+.event[data-who="me"] .icon,
+.event[data-who="me"] .who {
+  color: var(--me-text);
+}
+
+.event[data-who="them"] .icon,
+.event[data-who="them"] .who {
+  color: var(--them-text);
+}
+
+.event-time {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- Aviso de espera e "novas mensagens" ---------- */
+
+.dock {
+  position: relative;
+  flex: none;
+}
+
+.jump {
+  position: absolute;
+  bottom: calc(100% + var(--duo-space-2));
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--duo-space-1);
+  min-height: 32px;
+  padding: 0 var(--duo-space-3);
+  border: 1px solid var(--duo-border);
+  border-radius: var(--duo-radius-pill);
+  background: var(--duo-surface-2);
+  color: var(--duo-text);
+  font-size: var(--duo-size-caption);
+  font-weight: var(--duo-weight-semibold);
+  box-shadow: var(--duo-shadow-raised);
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.jump::after {
+  /* alvo de toque de 44px sem aumentar o botão */
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.hold {
+  display: flex;
+  align-items: center;
+  gap: var(--duo-space-3);
+  margin: 0 var(--duo-space-4) var(--duo-space-3);
+  padding: var(--duo-space-3);
+  border-radius: var(--duo-radius-md);
+  background: var(--duo-yellow);
+  color: var(--duo-on-yellow);
+  font-size: var(--duo-size-small);
+  font-weight: var(--duo-weight-semibold);
+  line-height: var(--duo-leading-snug);
+  animation: rise var(--duo-dur) var(--duo-ease-out);
+}
+
+.hold .icon {
+  animation: tip 2.4s var(--duo-ease-in-out) infinite;
+}
+
+@keyframes tip {
+  0%,
+  40% {
+    transform: rotate(0deg);
+  }
+  60%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+/* ---------- Campo de mensagem ---------- */
+
+.composer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--duo-space-2);
+  padding: var(--duo-space-3) var(--duo-space-4) var(--duo-space-4);
+  border-top: 1px solid var(--duo-border);
+}
+
+/* reações rápidas (futuro) */
+.composer-tools {
+  display: flex;
+  gap: var(--duo-space-2);
+}
+
+/* "está digitando" (futuro) */
+.typing {
+  color: var(--duo-text-2);
+  font-size: var(--duo-size-caption);
+}
+
+.composer-row {
+  display: flex;
+  align-items: center;
+  gap: var(--duo-space-2);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--duo-hit);
+  padding: 0 var(--duo-space-4);
+  border: 1px solid var(--duo-border-strong);
+  border-radius: var(--duo-radius-pill);
+  background: var(--duo-surface);
+  color: var(--duo-text);
+  font-size: var(--duo-size-body);
+  caret-color: var(--duo-blue-light);
+  transition:
+    border-color var(--duo-dur-fast) var(--duo-ease-out),
+    box-shadow var(--duo-dur-fast) var(--duo-ease-out);
+}
+
+.input::placeholder {
+  color: var(--duo-text-2);
+}
+
+.input:hover {
+  border-color: var(--duo-text-2);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--duo-blue);
+  box-shadow: 0 0 0 3px var(--duo-blue-tint);
+}
+
+.send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--duo-hit);
+  height: var(--duo-hit);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--duo-blue);
+  color: var(--duo-on-color);
+  cursor: pointer;
+  transition:
+    background-color var(--duo-dur-fast) var(--duo-ease-out),
+    transform var(--duo-dur-fast) var(--duo-ease-out);
+}
+
+.send:hover:not(:disabled) {
+  background: var(--duo-blue-hover);
+}
+
+.send:active:not(:disabled) {
+  background: var(--duo-blue-press);
+  transform: scale(0.95);
+}
+
+.send:disabled {
+  background: var(--duo-surface-2);
+  color: var(--duo-text-2);
+  cursor: default;
+}
+
+.send .icon {
+  margin-left: -2px;
+}
+
+.keys-hint {
+  color: var(--duo-text-2);
+  font-size: var(--duo-size-caption);
+  line-height: var(--duo-leading-snug);
+}
+
+.keys-hint kbd {
+  padding: 0 var(--duo-space-1);
+  border: 1px solid var(--duo-border);
+  border-radius: var(--duo-radius-xs);
+  font-family: inherit;
+  font-size: var(--duo-size-badge);
+  font-weight: var(--duo-weight-bold);
+}
+
+/* ---------- Botão flutuante (chat recolhido) ---------- */
+
+.fab {
+  position: absolute;
+  top: 50%;
+  right: var(--duo-space-4);
+  display: grid;
+  place-items: center;
+  width: calc(var(--duo-hit) + var(--duo-space-3));
+  height: calc(var(--duo-hit) + var(--duo-space-3));
+  padding: 0;
+  border: 1px solid var(--duo-border);
+  border-radius: 50%;
+  background: var(--duo-surface);
+  box-shadow: var(--duo-shadow-float);
+  cursor: pointer;
+  opacity: 0.7;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  transition:
+    opacity var(--duo-dur) var(--duo-ease-out),
+    transform var(--duo-dur) var(--duo-ease-out),
+    border-color var(--duo-dur) var(--duo-ease-out);
+}
+
+.fab:hover,
+.fab:focus-visible,
+.fab[data-unread="true"] {
+  border-color: var(--duo-border-strong);
+  opacity: 1;
+}
+
+.fab:hover {
+  transform: translateY(-50%) scale(1.04);
+}
+
+.fab-mark {
+  width: 34px;
+  height: 24px;
+}
+
+.mark-me {
+  fill: var(--duo-blue);
+}
+
+.mark-you {
+  fill: var(--duo-purple);
+}
+
+.mark-lens {
+  fill: var(--duo-overlap);
+}
+
+.mark-play {
+  fill: var(--duo-yellow);
+  stroke: var(--duo-yellow);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.fab-badge {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 var(--duo-space-1);
+  border: 2px solid var(--duo-bg);
+  border-radius: var(--duo-radius-pill);
+  background: var(--duo-purple);
+  color: var(--duo-on-color);
+  font-size: var(--duo-size-badge);
+  font-weight: var(--duo-weight-extrabold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

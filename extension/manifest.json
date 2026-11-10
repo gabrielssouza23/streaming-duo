@@ -36,7 +36,20 @@
         "https://www.netflix.com/*"
       ],
       "js": [
-        "content/content.js"
+        "content/content.js",
+        "content/chat/chat.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "styles/tokens.css",
+        "content/chat/chat.css",
+        "assets/fonts/*.woff2"
+      ],
+      "matches": [
+        "https://www.netflix.com/*"
       ]
     }
   ]
