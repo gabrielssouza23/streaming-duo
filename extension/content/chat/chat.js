@@ -216,10 +216,12 @@
       onclick: () => setOpen(false, true),
     }, icon("collapse"));
 
+    // grade: medidor nas duas linhas | título + ações | status em linha única (altura fixa)
     const head = h("header", { class: "head" },
       meterEl,
-      h("div", { class: "head-text" }, h("p", { class: "title" }, "Sala ", room), status),
-      h("div", { class: "head-actions" }, copyBtn, collapseBtn)
+      h("p", { class: "title" }, "Sala ", room),
+      h("div", { class: "head-actions" }, copyBtn, collapseBtn),
+      status
     );
 
     const log = h("ol", { class: "log", role: "log", "aria-label": "Conversa e eventos da sala" },
@@ -548,12 +550,12 @@
 
   function syncInfo(st) {
     if (!st.connected) return { state: "offline", label: "reconectando…" };
-    if (st.held) return { state: "held", label: "esperando alguém carregar" };
+    if (st.held) return { state: "held", label: "esperando" }; // o aviso amarelo traz a frase inteira
     if (st.isHost) return { state: "synced", label: "em sincronia" };
     const drift = st.playback.drift;
     if (drift === null) return { state: "waiting", label: "aguardando o host" };
     if (Math.abs(drift) < SYNC_TOLERANCE) return { state: "synced", label: "em sincronia" };
-    return { state: "drift", label: `fora de sincronia (${formatSeconds(drift)})`, drift };
+    return { state: "drift", label: `${formatSeconds(drift)} de diferença`, drift };
   }
 
   function renderStatus() {
@@ -567,10 +569,11 @@
 
     ui.meter.dataset.state = info.state;
     if (info.state === "drift") {
+      // distância entre centros: 22 (vão de 2px) em 1,5 s até 26 (vão de 6px) em 10 s ou mais
       const k = Math.min(1, (Math.abs(info.drift) - SYNC_TOLERANCE) / 8500);
-      const gap = 14 + k * 10;
-      ui.meter.style.setProperty("--meter-me-x", `${28 - gap / 2}px`);
-      ui.meter.style.setProperty("--meter-you-x", `${28 + gap / 2}px`);
+      const d = 22 + k * 4;
+      ui.meter.style.setProperty("--meter-me-x", `${28 - d / 2}px`);
+      ui.meter.style.setProperty("--meter-you-x", `${28 + d / 2}px`);
     }
 
     if (ui.status.dataset.state !== "copied") {

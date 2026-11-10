@@ -101,11 +101,11 @@ function renderMeter(info) {
   const meter = $("meter");
   meter.dataset.state = info.state;
   if (info.state === "drift") {
-    // 1,5 s → círculos já separados; 10 s ou mais → distância máxima
+    // distância entre centros: 22 (vão de 2px) em 1,5 s até 26 (vão de 6px) em 10 s ou mais
     const k = Math.min(1, (Math.abs(info.drift) - SYNC_TOLERANCE) / 8500);
-    const gap = 14 + k * 10;
-    meter.style.setProperty("--meter-me-x", `${28 - gap / 2}px`);
-    meter.style.setProperty("--meter-you-x", `${28 + gap / 2}px`);
+    const d = 22 + k * 4;
+    meter.style.setProperty("--meter-me-x", `${28 - d / 2}px`);
+    meter.style.setProperty("--meter-you-x", `${28 + d / 2}px`);
   }
 }
 

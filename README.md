@@ -27,15 +27,28 @@ Eu e minha namorada já usávamos uma extensão pronta para assistir séries jun
 
 ```
 server/
-  server.js        # salas, protocolo e repasse de mensagens
+  server.js             # salas, protocolo e repasse de mensagens
 extension/
-  manifest.json
-  page.js          # controle do player (contexto da página)
-  content.js       # ponte entre página e servidor (contexto isolado)
-  popup.html
-  popup.js         # criação de sala e link de convite
+├─ manifest.json
+├─ assets/
+│  ├─ fonts/            # Plus Jakarta Sans (woff2, local) + licença OFL
+│  ├─ icons/            # 16, 32, 48, 128 px
+│  └─ logo.svg
+├─ styles/
+│  └─ tokens.css        # cores, tipografia, espaçamento, raios
+├─ popup/
+│  ├─ popup.html        # abas Sala e Sugestões
+│  ├─ popup.css
+│  └─ popup.js          # criar sala, convite, membros, sincronia, sair
+└─ content/
+   ├─ page.js           # controle do player (contexto da página)
+   ├─ content.js        # ponte entre página e servidor (contexto isolado)
+   └─ chat/
+      ├─ chat.js        # chat lateral em Shadow DOM, ao lado do player
+      └─ chat.css
 docs/
   demo.gif
+PRODUCT.md, DESIGN.md   # contexto de produto e sistema visual
 ```
 
 ## Arquitetura
@@ -54,12 +67,14 @@ Dois mapas formam todo o estado:
 
 - **`page.js`** roda no contexto da própria página (`"world": "MAIN"`). É a única peça que enxerga o objeto interno do player da Netflix. Ela lê o estado do vídeo, aplica estados recebidos e detecta ações do usuário pelos eventos do `<video>`.
 - **`content.js`** roda no contexto isolado da extensão, que tem acesso às APIs do Chrome mas não às variáveis da página. Mantém a conexão WebSocket, faz a ponte entre a página e o servidor e decide o que deve ou não ser enviado (janelas de supressão e heartbeat do host).
-- **`popup`** cria a sala e gera o link de convite.
+- **`popup`** cria a sala, mostra o convite, quem está na sala e a sincronia, e permite sair.
+- **`chat.js`** roda no mesmo mundo isolado do `content.js` e monta o chat dentro de um Shadow DOM, ao lado do player (o vídeo encolhe para dar espaço). Fala com o `content.js` por uma ponte interna (`duoBridge`), sem abrir outra conexão.
 
 ### Como as peças conversam
 
 - **`page.js` ↔ `content.js`:** `window.postMessage`, com uma etiqueta (`source`) diferente em cada direção, para que nenhum lado processe as próprias mensagens.
-- **`popup` → `content.js`:** `chrome.tabs.sendMessage`.
+- **`popup` → `content.js`:** `chrome.tabs.sendMessage` (`create-room`, `get-status`, `leave-room`).
+- **`chat.js` ↔ `content.js`:** chamadas diretas pela `duoBridge` (mesmo mundo isolado).
 - **`content.js` ↔ servidor:** WebSocket com mensagens JSON (veja [Protocolo](#protocolo)).
 
 ### O caminho de uma pausa
@@ -155,7 +170,7 @@ O servidor roda no Render como Web Service (Root Directory `server`, build `npm 
 
 ## Roadmap
 
-- [ ] Chat na tela (Shadow DOM, sem conflito com os atalhos de teclado da Netflix)
+- [x] Chat na tela (Shadow DOM, sem conflito com os atalhos de teclado da Netflix)
 - [ ] Reconexão automática
 - [ ] Aba de sugestões no popup: recomendar filmes e séries com base em referências do casal e notas públicas
 - [ ] Separar o servidor em módulos e adicionar testes

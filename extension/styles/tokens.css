@@ -36,7 +36,7 @@
 
   /* Azul: você, ações principais, links, progresso */
   --duo-blue: #2E5BEF;
-  --duo-blue-hover: #4570F5;
+  --duo-blue-hover: #2850E0;           /* escurece no hover: texto branco segue AA (6,3:1) */
   --duo-blue-press: #2148CF;
   --duo-blue-light: #8FA8FF;            /* texto azul sobre fundo escuro */
   --duo-blue-tint: rgb(46 91 239 / 0.16);

@@ -442,13 +442,11 @@ input {
   height: var(--duo-space-2);
   border-radius: 50%;
   background: var(--duo-blue-light);
-  box-shadow: 0 0 0 3px var(--duo-blue-tint);
 }
 
 .conn[data-state="connecting"] .conn-dot,
 .conn[data-state="reconnecting"] .conn-dot {
   background: var(--duo-yellow);
-  box-shadow: 0 0 0 3px var(--duo-yellow-tint);
   animation: pulse 1.4s var(--duo-ease-in-out) infinite;
 }
 
@@ -627,6 +625,7 @@ input {
   flex: none;
   width: 56px;
   height: 28px;
+  margin-left: calc(var(--duo-space-2) * -1); /* compensa o respiro interno do desenho */
   overflow: visible;
 }
 
@@ -674,21 +673,27 @@ input {
   opacity: 0;
 }
 
-.meter[data-state="waiting"] .meter-me,
-.meter[data-state="held"] .meter-me {
-  cx: 21px;
-}
-
-.meter[data-state="waiting"] .meter-you,
-.meter[data-state="held"] .meter-you {
-  cx: 35px;
+/* sem referência ainda: quase juntos, a outra metade apagada */
+.meter[data-state="waiting"] .meter-me {
+  cx: 20px;
 }
 
 .meter[data-state="waiting"] .meter-you {
+  cx: 36px;
   opacity: 0.45;
 }
 
-/* esperando alguém carregar: os dois param a um passo de se encaixar */
+/* esperando alguém carregar: um vão de 2px e os dois tentando se encaixar */
+.meter[data-state="held"] .meter-me {
+  --nudge: 2px;
+  cx: 17px;
+}
+
+.meter[data-state="held"] .meter-you {
+  --nudge: -2px;
+  cx: 39px;
+}
+
 .meter[data-state="held"] .meter-me,
 .meter[data-state="held"] .meter-you {
   animation: nudge 1.6s var(--duo-ease-in-out) infinite;
@@ -700,21 +705,13 @@ input {
   }
 }
 
-.meter[data-state="held"] .meter-me {
-  --nudge: 1.5px;
-}
-
-.meter[data-state="held"] .meter-you {
-  --nudge: -1.5px;
-}
-
 .meter[data-state="offline"] .meter-me {
-  cx: 16px;
+  cx: 15px;
   opacity: 0.45;
 }
 
 .meter[data-state="offline"] .meter-you {
-  cx: 40px;
+  cx: 41px;
   opacity: 0.45;
 }
 

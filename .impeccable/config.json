@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-10T03:39:27.148Z",
+        "reason": "user brief pinned the face (lowercase form reported for popup.html)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-10T03:58:04.415Z",
+  "title": "Design System: Streaming Duo",
+  "extensions": {
+    "colorMeta": {
+      "duo-blue": {
+        "role": "primary",
+        "displayName": "Duo Blue",
+        "canonical": "oklch(53.7% 0.227 265.7)",
+        "tonalRamp": [
+          "oklch(15% 0.227 265.7)",
+          "oklch(25% 0.227 265.7)",
+          "oklch(35% 0.227 265.7)",
+          "oklch(45% 0.227 265.7)",
+          "oklch(55% 0.227 265.7)",
+          "oklch(65% 0.227 265.7)",
+          "oklch(80% 0.227 265.7)",
+          "oklch(95% 0.040 265.7)"
+        ]
+      },
+      "duo-blue-hover": {
+        "role": "primary",
+        "displayName": "Duo Blue Hover",
+        "canonical": "oklch(50.2% 0.223 266.0)",
+        "tonalRamp": [
+          "oklch(15% 0.223 266.0)",
+          "oklch(25% 0.223 266.0)",
+          "oklch(35% 0.223 266.0)",
+          "oklch(45% 0.223 266.0)",
+          "oklch(55% 0.223 266.0)",
+          "oklch(65% 0.223 266.0)",
+          "oklch(80% 0.223 266.0)",
+          "oklch(95% 0.040 266.0)"
+        ]
+      },
+      "duo-blue-press": {
+        "role": "primary",
+        "displayName": "Duo Blue Press",
+        "canonical": "oklch(47.0% 0.212 265.6)",
+        "tonalRamp": [
+          "oklch(15% 0.212 265.6)",
+          "oklch(25% 0.212 265.6)",
+          "oklch(35% 0.212 265.6)",
+          "oklch(45% 0.212 265.6)",
+          "oklch(55% 0.212 265.6)",
+          "oklch(65% 0.212 265.6)",
+          "oklch(80% 0.212 265.6)",
+          "oklch(95% 0.040 265.6)"
+        ]
+      },
+      "duo-blue-light": {
+        "role": "primary",
+        "displayName": "Pale Signal Blue",
+        "canonical": "oklch(74.8% 0.129 270.8)",
+        "tonalRamp": [
+          "oklch(15% 0.129 270.8)",
+          "oklch(25% 0.129 270.8)",
+          "oklch(35% 0.129 270.8)",
+          "oklch(45% 0.129 270.8)",
+          "oklch(55% 0.129 270.8)",
+          "oklch(65% 0.129 270.8)",
+          "oklch(80% 0.129 270.8)",
+          "oklch(95% 0.040 270.8)"
+        ]
+      },
+      "duo-blue-tint": {
+        "role": "primary",
+        "displayName": "Blue Tint",
+        "tonalRamp": [
+          "oklch(15% 0.227 265.7)",
+          "oklch(25% 0.227 265.7)",
+          "oklch(35% 0.227 265.7)",
+          "oklch(45% 0.227 265.7)",
+          "oklch(55% 0.227 265.7)",
+          "oklch(65% 0.227 265.7)",
+          "oklch(80% 0.227 265.7)",
+          "oklch(95% 0.040 265.7)"
+        ]
+      },
+      "duo-purple": {
+        "role": "secondary",
+        "displayName": "Duo Purple",
+        "canonical": "oklch(57.8% 0.247 287.9)",
+        "tonalRamp": [
+          "oklch(15% 0.247 287.9)",
+          "oklch(25% 0.247 287.9)",
+          "oklch(35% 0.247 287.9)",
+          "oklch(45% 0.247 287.9)",
+          "oklch(55% 0.247 287.9)",
+          "oklch(65% 0.247 287.9)",
+          "oklch(80% 0.247 287.9)",
+          "oklch(95% 0.040 287.9)"
+        ]
+      },
+      "duo-purple-light": {
+        "role": "secondary",
+        "displayName": "Lavender Signal",
+        "canonical": "oklch(76.8% 0.132 294.4)",
+        "tonalRamp": [
+          "oklch(15% 0.132 294.4)",
+          "oklch(25% 0.132 294.4)",
+          "oklch(35% 0.132 294.4)",
+          "oklch(45% 0.132 294.4)",
+          "oklch(55% 0.132 294.4)",
+          "oklch(65% 0.132 294.4)",
+          "oklch(80% 0.132 294.4)",
+          "oklch(95% 0.040 294.4)"
+        ]
+      },
+      "duo-purple-deep": {
+        "role": "secondary",
+        "displayName": "Night Plum",
+        "canonical": "oklch(28.7% 0.086 288.2)",
+        "tonalRamp": [
+          "oklch(15% 0.086 288.2)",
+          "oklch(25% 0.086 288.2)",
+          "oklch(35% 0.086 288.2)",
+          "oklch(45% 0.086 288.2)",
+          "oklch(55% 0.086 288.2)",
+          "oklch(65% 0.086 288.2)",
+          "oklch(80% 0.086 288.2)",
+          "oklch(95% 0.040 288.2)"
+        ]
+      },
+      "duo-purple-sunk": {
+        "role": "secondary",
+        "displayName": "Sunk Well",
+        "tonalRamp": [
+          "oklch(15% 0.021 275.1)",
+          "oklch(25% 0.021 275.1)",
+          "oklch(35% 0.021 275.1)",
+          "oklch(45% 0.021 275.1)",
+          "oklch(55% 0.021 275.1)",
+          "oklch(65% 0.021 275.1)",
+          "oklch(80% 0.021 275.1)",
+          "oklch(95% 0.021 275.1)"
+        ]
+      },
+      "duo-yellow": {
+        "role": "tertiary",
+        "displayName": "Highlight Yellow",
+        "canonical": "oklch(86.1% 0.159 86.4)",
+        "tonalRamp": [
+          "oklch(15% 0.159 86.4)",
+          "oklch(25% 0.159 86.4)",
+          "oklch(35% 0.159 86.4)",
+          "oklch(45% 0.159 86.4)",
+          "oklch(55% 0.159 86.4)",
+          "oklch(65% 0.159 86.4)",
+          "oklch(80% 0.159 86.4)",
+          "oklch(95% 0.040 86.4)"
+        ]
+      },
+      "duo-yellow-light": {
+        "role": "tertiary",
+        "displayName": "Soft Yellow",
+        "canonical": "oklch(89.5% 0.128 88.8)",
+        "tonalRamp": [
+          "oklch(15% 0.128 88.8)",
+          "oklch(25% 0.128 88.8)",
+          "oklch(35% 0.128 88.8)",
+          "oklch(45% 0.128 88.8)",
+          "oklch(55% 0.128 88.8)",
+          "oklch(65% 0.128 88.8)",
+          "oklch(80% 0.128 88.8)",
+          "oklch(95% 0.040 88.8)"
+        ]
+      },
+      "duo-yellow-tint": {
+        "role": "tertiary",
+        "displayName": "Yellow Tint",
+        "tonalRamp": [
+          "oklch(15% 0.159 86.4)",
+          "oklch(25% 0.159 86.4)",
+          "oklch(35% 0.159 86.4)",
+          "oklch(45% 0.159 86.4)",
+          "oklch(55% 0.159 86.4)",
+          "oklch(65% 0.159 86.4)",
+          "oklch(80% 0.159 86.4)",
+          "oklch(95% 0.040 86.4)"
+        ]
+      },
+      "duo-overlap": {
+        "role": "tertiary",
+        "displayName": "Overlap Indigo",
+        "canonical": "oklch(44.7% 0.287 266.0)",
+        "tonalRamp": [
+          "oklch(15% 0.287 266.0)",
+          "oklch(25% 0.287 266.0)",
+          "oklch(35% 0.287 266.0)",
+          "oklch(45% 0.287 266.0)",
+          "oklch(55% 0.287 266.0)",
+          "oklch(65% 0.287 266.0)",
+          "oklch(80% 0.287 266.0)",
+          "oklch(95% 0.040 266.0)"
+        ]
+      },
+      "duo-bg": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(16.2% 0.021 275.1)",
+        "tonalRamp": [
+          "oklch(15% 0.021 275.1)",
+          "oklch(25% 0.021 275.1)",
+          "oklch(35% 0.021 275.1)",
+          "oklch(45% 0.021 275.1)",
+          "oklch(55% 0.021 275.1)",
+          "oklch(65% 0.021 275.1)",
+          "oklch(80% 0.021 275.1)",
+          "oklch(95% 0.021 275.1)"
+        ]
+      },
+      "duo-surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "oklch(21.1% 0.036 275.7)",
+        "tonalRamp": [
+          "oklch(15% 0.036 275.7)",
+          "oklch(25% 0.036 275.7)",
+          "oklch(35% 0.036 275.7)",
+          "oklch(45% 0.036 275.7)",
+          "oklch(55% 0.036 275.7)",
+          "oklch(65% 0.036 275.7)",
+          "oklch(80% 0.036 275.7)",
+          "oklch(95% 0.036 275.7)"
+        ]
+      },
+      "duo-surface-2": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "oklch(25.2% 0.046 275.4)",
+        "tonalRamp": [
+          "oklch(15% 0.046 275.4)",
+          "oklch(25% 0.046 275.4)",
+          "oklch(35% 0.046 275.4)",
+          "oklch(45% 0.046 275.4)",
+          "oklch(55% 0.046 275.4)",
+          "oklch(65% 0.046 275.4)",
+          "oklch(80% 0.046 275.4)",
+          "oklch(95% 0.040 275.4)"
+        ]
+      },
+      "duo-border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(31.5% 0.054 275.6)",
+        "tonalRamp": [
+          "oklch(15% 0.054 275.6)",
+          "oklch(25% 0.054 275.6)",
+          "oklch(35% 0.054 275.6)",
+          "oklch(45% 0.054 275.6)",
+          "oklch(55% 0.054 275.6)",
+          "oklch(65% 0.054 275.6)",
+          "oklch(80% 0.054 275.6)",
+          "oklch(95% 0.040 275.6)"
+        ]
+      },
+      "duo-border-strong": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "oklch(51.4% 0.078 276.2)",
+        "tonalRamp": [
+          "oklch(15% 0.078 276.2)",
+          "oklch(25% 0.078 276.2)",
+          "oklch(35% 0.078 276.2)",
+          "oklch(45% 0.078 276.2)",
+          "oklch(55% 0.078 276.2)",
+          "oklch(65% 0.078 276.2)",
+          "oklch(80% 0.078 276.2)",
+          "oklch(95% 0.040 276.2)"
+        ]
+      },
+      "duo-text": {
+        "role": "neutral",
+        "displayName": "Paper Text",
+        "canonical": "oklch(95.7% 0.014 277.1)",
+        "tonalRamp": [
+          "oklch(15% 0.014 277.1)",
+          "oklch(25% 0.014 277.1)",
+          "oklch(35% 0.014 277.1)",
+          "oklch(45% 0.014 277.1)",
+          "oklch(55% 0.014 277.1)",
+          "oklch(65% 0.014 277.1)",
+          "oklch(80% 0.014 277.1)",
+          "oklch(95% 0.014 277.1)"
+        ]
+      },
+      "duo-text-2": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "oklch(71.1% 0.046 276.6)",
+        "tonalRamp": [
+          "oklch(15% 0.046 276.6)",
+          "oklch(25% 0.046 276.6)",
+          "oklch(35% 0.046 276.6)",
+          "oklch(45% 0.046 276.6)",
+          "oklch(55% 0.046 276.6)",
+          "oklch(65% 0.046 276.6)",
+          "oklch(80% 0.046 276.6)",
+          "oklch(95% 0.040 276.6)"
+        ]
+      },
+      "duo-on-color": {
+        "role": "neutral",
+        "displayName": "On Color",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(25% 0.000 89.9)",
+          "oklch(35% 0.000 89.9)",
+          "oklch(45% 0.000 89.9)",
+          "oklch(55% 0.000 89.9)",
+          "oklch(65% 0.000 89.9)",
+          "oklch(80% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "duo-on-yellow": {
+        "role": "neutral",
+        "displayName": "On Yellow",
+        "tonalRamp": [
+          "oklch(15% 0.021 275.1)",
+          "oklch(25% 0.021 275.1)",
+          "oklch(35% 0.021 275.1)",
+          "oklch(45% 0.021 275.1)",
+          "oklch(55% 0.021 275.1)",
+          "oklch(65% 0.021 275.1)",
+          "oklch(80% 0.021 275.1)",
+          "oklch(95% 0.021 275.1)"
+        ]
+      },
+      "duo-selection": {
+        "role": "primary",
+        "displayName": "Selection",
+        "tonalRamp": [
+          "oklch(15% 0.227 265.7)",
+          "oklch(25% 0.227 265.7)",
+          "oklch(35% 0.227 265.7)",
+          "oklch(45% 0.227 265.7)",
+          "oklch(55% 0.227 265.7)",
+          "oklch(65% 0.227 265.7)",
+          "oklch(80% 0.227 265.7)",
+          "oklch(95% 0.040 265.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Popup view headings and the episode time in the sync block."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The invite card title."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Brand name in the popup header and the chat header title."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Input text and button labels (buttons at 700)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes, member names, chat bubbles, tabs."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Field labels, section titles, hints, the hold notice."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Chat status, message meta, event dividers, sync detail, invite link."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase pill badges and the unread count."
+      }
+    },
+    "shadows": [
+      {
+        "name": "duo-shadow-raised",
+        "value": "0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.28)",
+        "purpose": "Primary button and the jump-to-new-messages pill."
+      },
+      {
+        "name": "duo-shadow-float",
+        "value": "0 4px 12px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.45)",
+        "purpose": "Chat panel in overlay mode and the collapsed floating button."
+      },
+      {
+        "name": "duo-focus-ring",
+        "value": "0 0 0 2px #0B0D17, 0 0 0 4px #8FA8FF",
+        "purpose": "Keyboard focus on buttons, icon buttons, send, jump pill and floating button."
+      },
+      {
+        "name": "field-focus-tint",
+        "value": "0 0 0 3px rgb(46 91 239 / 0.16)",
+        "purpose": "Focused text fields only, paired with a blue outline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duo-ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for state changes, view and message entry, meter travel, panel slide."
+      },
+      {
+        "name": "duo-ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Loops: connecting pulse (1.4s), meter nudge (1.6s), hourglass tip (2.4s)."
+      },
+      {
+        "name": "duo-dur-fast",
+        "value": "120ms",
+        "purpose": "Hover, color and press feedback on controls."
+      },
+      {
+        "name": "duo-dur",
+        "value": "200ms",
+        "purpose": "View and message entry (4px rise) and opacity changes."
+      },
+      {
+        "name": "duo-dur-slow",
+        "value": "360ms",
+        "purpose": "Meter circle travel and the chat panel slide."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 1ms, one iteration",
+        "purpose": "Applied under prefers-reduced-motion: reduce on both surfaces."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "chat-narrow",
+        "value": "1100px",
+        "purpose": "At or below this window width the chat column narrows from 380px to 320px."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one blue action per state: Criar sala, Abrir a Netflix, Recarregar aba.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Criar sala</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 328px; min-height: 48px; padding: 0 16px; border: 1px solid transparent; border-radius: 12px; background: var(--duo-blue, #2E5BEF); color: var(--duo-on-color, #FFFFFF); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.28); transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), transform 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--duo-blue-hover, #2850E0); } .ds-btn-primary:active { background: var(--duo-blue-press, #2148CF); transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--duo-bg, #0B0D17), 0 0 0 4px var(--duo-blue-light, #8FA8FF), 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.28); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet outlined action, e.g. Sair da sala.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4\"/><path d=\"M9 16l-4-4 4-4\"/><path d=\"M5 12h10\"/></svg>Sair da sala</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 328px; min-height: 44px; padding: 0 16px; border: 1px solid var(--duo-border-strong, #5B6394); border-radius: 12px; background: transparent; color: var(--duo-text, #EEF0FA); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { border-color: var(--duo-text-2, #9AA0BF); background: var(--duo-surface, #141729); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--duo-bg, #0B0D17), 0 0 0 4px var(--duo-blue-light, #8FA8FF); }"
+    },
+    {
+      "name": "Invite Card with Light Button",
+      "kind": "card",
+      "refersTo": "invite-card",
+      "description": "Solid purple invite card with a recessed link well and the white Copy button.",
+      "html": "<section class=\"ds-invite\"><h2 class=\"ds-invite-title\">Convite</h2><p class=\"ds-invite-text\">Quem abrir este link entra direto no seu ponto do episódio.</p><div class=\"ds-invite-row\"><p class=\"ds-invite-link\">netflix.com/watch/81234567?wp=3f9a1c2b</p><button class=\"ds-btn-light\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2.5\"/><path d=\"M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9\"/></svg>Copiar</button></div></section>",
+      "css": ".ds-invite { display: flex; flex-direction: column; gap: 8px; max-width: 328px; padding: 16px; border-radius: 16px; background: var(--duo-purple, #7B4DFF); color: var(--duo-on-color, #FFFFFF); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-invite-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; } .ds-invite-text { margin: 0; font-size: 13px; line-height: 1.3; } .ds-invite-row { display: flex; gap: 8px; margin-top: 4px; } .ds-invite-link { display: flex; flex: 1; align-items: center; min-width: 0; margin: 0; padding: 4px 12px; border-radius: 8px; background: var(--duo-purple-sunk, rgb(11 13 23 / 0.32)); font-size: 12px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; } .ds-btn-light { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; width: 120px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--duo-on-color, #FFFFFF); color: var(--duo-purple-deep, #2A2152); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-light:hover { background: var(--duo-text, #EEF0FA); } .ds-btn-light:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--duo-purple, #7B4DFF), 0 0 0 4px var(--duo-on-color, #FFFFFF); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "44px field with a 3:1 outline, blue focus with tint, yellow outline on error.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Seu nome</span><input class=\"ds-input\" placeholder=\"Como você aparece no chat\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; max-width: 328px; color: var(--duo-text, #EEF0FA); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-label { font-size: 13px; font-weight: 600; } .ds-input { min-height: 44px; padding: 0 12px; border: 1px solid var(--duo-border-strong, #5B6394); border-radius: 12px; background: var(--duo-surface, #141729); color: var(--duo-text, #EEF0FA); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-size: 15px; caret-color: var(--duo-blue-light, #8FA8FF); transition: border-color 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-input::placeholder { color: var(--duo-text-2, #9AA0BF); } .ds-input:hover { border-color: var(--duo-text-2, #9AA0BF); } .ds-input:focus { outline: none; border-color: var(--duo-blue, #2E5BEF); box-shadow: 0 0 0 3px var(--duo-blue-tint, rgb(46 91 239 / 0.16)); } .ds-input[aria-invalid=\"true\"] { border-color: var(--duo-yellow, #FFC93C); }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Popup tabs: 2px blue underline on the selected tab, yellow soon tag.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Sala</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Sugestões <span class=\"ds-soon\">breve</span></button></div>",
+      "css": ".ds-tabs { display: flex; gap: 4px; max-width: 360px; border-bottom: 1px solid var(--duo-border, #2A2F4D); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--duo-text-2, #9AA0BF); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tab::after { content: \"\"; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; border-radius: 999px; background: transparent; } .ds-tab:hover, .ds-tab[aria-selected=\"true\"] { color: var(--duo-text, #EEF0FA); } .ds-tab[aria-selected=\"true\"]::after { background: var(--duo-blue, #2E5BEF); } .ds-tab:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--duo-blue-light, #8FA8FF); } .ds-soon { padding: 2px 8px; border-radius: 999px; background: var(--duo-yellow, #FFC93C); color: var(--duo-on-yellow, #0B0D17); font-size: 11px; font-weight: 800; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Member Row with Avatar and HOST Badge",
+      "kind": "chip",
+      "refersTo": "avatar-me",
+      "description": "32px initial avatars (blue for me, purple for others) and the yellow pill badge.",
+      "html": "<ul class=\"ds-members\"><li class=\"ds-member\"><span class=\"ds-avatar ds-avatar-them\">B</span><span class=\"ds-member-name\">Bia</span><span class=\"ds-pill\">Host</span></li><li class=\"ds-member\"><span class=\"ds-avatar ds-avatar-me\">G</span><span class=\"ds-member-name\">Gabriel</span><span class=\"ds-you\">você</span></li></ul>",
+      "css": ".ds-members { display: flex; flex-direction: column; gap: 4px; max-width: 328px; margin: 0; padding: 0; list-style: none; color: var(--duo-text, #EEF0FA); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-member { display: flex; align-items: center; gap: 12px; min-height: 36px; } .ds-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--duo-on-color, #FFFFFF); font-size: 14px; font-weight: 800; text-transform: uppercase; } .ds-avatar-me { background: var(--duo-blue, #2E5BEF); } .ds-avatar-them { background: var(--duo-purple, #7B4DFF); } .ds-member-name { font-size: 14px; font-weight: 600; } .ds-you { color: var(--duo-blue-light, #8FA8FF); font-size: 12px; font-weight: 600; } .ds-pill { padding: 2px 8px; border-radius: 999px; background: var(--duo-yellow, #FFC93C); color: var(--duo-on-yellow, #0B0D17); font-size: 11px; font-weight: 800; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; } .ds-pill { margin-left: auto; }"
+    },
+    {
+      "name": "Overlap Meter Sync Block",
+      "kind": "custom",
+      "refersTo": "sync-block",
+      "description": "Signature: two circles whose distance encodes sync; shown in the synced pose with lens and yellow play.",
+      "html": "<section class=\"ds-sync\"><svg class=\"ds-meter\" viewBox=\"0 0 56 28\" aria-hidden=\"true\"><defs><clipPath id=\"ds-meter-clip\"><circle cx=\"23\" cy=\"14\" r=\"10\"/></clipPath></defs><circle class=\"ds-meter-me\" cx=\"23\" cy=\"14\" r=\"10\"/><circle class=\"ds-meter-you\" cx=\"33\" cy=\"14\" r=\"10\"/><circle class=\"ds-meter-lens\" cx=\"33\" cy=\"14\" r=\"10\" clip-path=\"url(#ds-meter-clip)\"/><path class=\"ds-meter-play\" d=\"M25.9 11.2L30.7 14L25.9 16.8Z\"/></svg><div class=\"ds-sync-copy\"><p class=\"ds-sync-title\">Em sincronia</p><p class=\"ds-sync-detail\">diferença de 0,4 s</p></div><div class=\"ds-episode\"><p class=\"ds-episode-time\">12:34</p><p class=\"ds-sync-detail\">no episódio</p></div></section>",
+      "css": ".ds-sync { display: flex; align-items: center; gap: 12px; max-width: 328px; padding: 12px 16px; border-radius: 12px; background: var(--duo-surface, #141729); color: var(--duo-text, #EEF0FA); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-sync p { margin: 0; } .ds-meter { flex: none; width: 56px; height: 28px; margin-left: -8px; overflow: visible; } .ds-meter-me { fill: var(--duo-blue, #2E5BEF); } .ds-meter-you { fill: var(--duo-purple, #7B4DFF); } .ds-meter-lens { fill: var(--duo-overlap, #161BEF); } .ds-meter-play { fill: var(--duo-yellow, #FFC93C); stroke: var(--duo-yellow, #FFC93C); stroke-width: 1; stroke-linejoin: round; } .ds-sync-copy { flex: 1; min-width: 0; } .ds-sync-title { font-size: 14px; font-weight: 700; line-height: 1.3; } .ds-sync-detail { color: var(--duo-text-2, #9AA0BF); font-size: 12px; line-height: 1.3; } .ds-episode { text-align: right; } .ds-episode-time { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Chat Bubbles",
+      "kind": "custom",
+      "refersTo": "bubble-me",
+      "description": "Mine blue on the right with a 6px top-right corner; theirs Night Plum on the left with a 6px top-left corner; grouped within 2 minutes.",
+      "html": "<ol class=\"ds-log\"><li class=\"ds-msg\"><span class=\"ds-meta\"><b class=\"ds-name\">Bia</b><span class=\"ds-time\">00:50</span></span><span class=\"ds-bubble\">Pausa aí que vou pegar pipoca</span></li><li class=\"ds-msg ds-me\"><span class=\"ds-meta\"><b class=\"ds-name\">Você</b><span class=\"ds-time\">00:50</span></span><span class=\"ds-bubble\">Beleza, te espero aqui</span></li><li class=\"ds-msg ds-me ds-cont\"><span class=\"ds-bubble\">Traz chocolate também</span></li></ol>",
+      "css": ".ds-log { display: flex; flex-direction: column; gap: 4px; max-width: 348px; margin: 0; padding: 16px; list-style: none; background: var(--duo-bg, #0B0D17); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-msg { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 85%; margin-top: 12px; } .ds-msg.ds-cont { margin-top: 0; } .ds-msg.ds-me { align-self: flex-end; align-items: flex-end; } .ds-meta { display: flex; gap: 8px; padding: 0 4px; font-size: 12px; line-height: 1.3; } .ds-name { color: var(--duo-purple-light, #B9A2FF); font-weight: 700; } .ds-me .ds-name { color: var(--duo-blue-light, #8FA8FF); } .ds-time { color: var(--duo-text-2, #9AA0BF); font-variant-numeric: tabular-nums; } .ds-bubble { padding: 8px 12px; border-radius: 6px 16px 16px 16px; background: var(--duo-purple-deep, #2A2152); color: var(--duo-text, #EEF0FA); font-size: 14px; line-height: 1.3; } .ds-me .ds-bubble { border-radius: 16px 6px 16px 16px; background: var(--duo-blue, #2E5BEF); color: var(--duo-on-color, #FFFFFF); } .ds-cont .ds-bubble { border-radius: 16px; }"
+    },
+    {
+      "name": "Hold Notice",
+      "kind": "custom",
+      "refersTo": "hold-notice",
+      "description": "Solid yellow strip while someone is loading: ink text and a tipping hourglass.",
+      "html": "<p class=\"ds-hold\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3.5h10M7 20.5h10\"/><path d=\"M8.5 3.5v3a3.5 3.5 0 0 0 1.4 2.8L12 11l2.1-1.7a3.5 3.5 0 0 0 1.4-2.8v-3\"/><path d=\"M8.5 20.5v-3a3.5 3.5 0 0 1 1.4-2.8L12 13l2.1 1.7a3.5 3.5 0 0 1 1.4 2.8v3\"/></svg><span>Esperando alguém carregar… o vídeo volta sozinho</span></p>",
+      "css": ".ds-hold { display: flex; align-items: center; gap: 12px; max-width: 348px; margin: 0; padding: 12px; border-radius: 12px; background: var(--duo-yellow, #FFC93C); color: var(--duo-on-yellow, #0B0D17); font-family: \"Plus Jakarta Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.3; } .ds-hold svg { flex: none; animation: ds-tip 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; } @keyframes ds-tip { 0%, 40% { transform: rotate(0deg); } 60%, 100% { transform: rotate(180deg); } } @media (prefers-reduced-motion: reduce) { .ds-hold svg { animation: none; } }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "44px quiet icon actions in the chat header (copy invite, collapse).",
+      "html": "<div class=\"ds-icon-row\"><button class=\"ds-icon-btn\" type=\"button\" aria-label=\"Copiar convite\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2.5\"/><path d=\"M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9\"/></svg></button><button class=\"ds-icon-btn\" type=\"button\" aria-label=\"Recolher chat\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 7l5 5-5 5\"/><path d=\"M13 7l5 5-5 5\"/></svg></button></div>",
+      "css": ".ds-icon-row { display: flex; } .ds-icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--duo-text-2, #9AA0BF); cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-icon-btn:hover { background: var(--duo-surface-2, #1C2038); color: var(--duo-text, #EEF0FA); } .ds-icon-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--duo-bg, #0B0D17), 0 0 0 4px var(--duo-blue-light, #8FA8FF); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Two Circles and a Screen",
+    "overview": "Everything reads as two circles and a screen: blue is me, purple is the other person, and the state of the session lives in how those two circles overlap. The world was pinned by the author's brief for v2: the palette, Plus Jakarta Sans (bundled locally) and the logo (two overlapping circles, blue and purple, with a yellow play in the intersection) are user decisions, not suggestions, and are not open to substitution by later passes.\n\nThe system serves two tight surfaces: a 360px extension popup and a 380px chat column docked beside the Netflix player (the player shrinks; the chat never covers the video). Both sit on a near-black ink ground with two stepped surfaces and 1px hairlines, so the video stays the brightest thing on screen. Density is compact but never cramped: a 4px spacing scale, 44px minimum targets, and one solid color field per state at most. It rejects the generic watch-party panel: dark with neon glow and a chat floating over the picture.\n\nColor is semantic before it is decorative. A glance must answer \"who did what\" and \"are we together\": blue marks me and my actions, purple marks the other person and the room, yellow is reserved for the few things that need attention, and neutrals carry everything else.",
+    "keyCharacteristics": [
+      "Ink ground (#0B0D17) with two surface steps and 1px hairlines; no gradients anywhere.",
+      "Person-coded color: blue = me, purple = the other person / the room, yellow = highlight with dark text.",
+      "Signature overlap meter: circle distance encodes sync, shared by the mark, the popup sync block and the chat header.",
+      "Plus Jakarta Sans, 800 for titles, 400 to 600 for body, tabular numerals for every time and count.",
+      "Stroke icons at 1.75 on a 24 grid; 44px minimum targets; reduced motion respected.",
+      "Pixel units throughout, on purpose: the chat lives in a Shadow DOM inside netflix.com, where rem is unreliable."
+    ],
+    "rules": [
+      {
+        "name": "The Who-Is-Who Rule",
+        "body": "Blue is always me, purple is always the other person or the room. Never swap them, never use one for the other's content, and never introduce a third person color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow Is an Alarm Bell Rule",
+        "body": "Yellow appears only for HOST, waiting/holding, \"em breve\" and field errors, always with ink text on the solid fill. If it is not asking for attention, it is not yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lens-Only Rule",
+        "body": "Overlap Indigo exists only where the two circles intersect in the mark and the meter. It is never a UI color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Every timestamp, episode time, room code and count uses tabular numerals so values never jitter as they update.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two-Weight Voice Rule",
+        "body": "Titles speak at 800 with -0.02em tracking; reading text stays at 400 to 600. Nothing in between is used for headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Glow Rule",
+        "body": "Shadows are black and offset; nothing emits light. Zero-offset colored halos appear only as focus indicators (the focus ring and the 3px blue tint on a focused field), never as decoration on resting elements.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** color by person: blue (#2E5BEF) for me and my actions, purple (#7B4DFF) for the other person and the room.",
+      "**Do** keep yellow (#FFC93C) for HOST, holding/waiting, \"em breve\" and field errors, always with ink text (#0B0D17) on the fill.",
+      "**Do** keep every interactive target at 44px or larger; extend small visuals with an invisible hit area (as the 32px jump pill does).",
+      "**Do** draw icons as 24-grid strokes at 1.75 width with round caps and joins, inline SVG at 20px (16px small); the 12px event-divider icons step up to a 2 stroke to hold their weight.",
+      "**Do** use tabular numerals for times, room codes and counts.",
+      "**Do** express sync through the overlap meter's circle distance rather than adding new status widgets.",
+      "**Do** respect prefers-reduced-motion: animations and transitions collapse to 1ms.",
+      "**Do** size in px from the tokens; the Shadow DOM inside netflix.com makes rem unreliable."
+    ],
+    "donts": [
+      "**Don't** use gradients of any kind.",
+      "**Don't** add glow or zero-offset colored halos to resting elements; colored rings are for keyboard and field focus only.",
+      "**Don't** put colored stripes on the side of cards or messages.",
+      "**Don't** use emojis as icons.",
+      "**Don't** use Overlap Indigo (#161BEF) outside the mark and the meter lens.",
+      "**Don't** put the chat over the video; it docks beside the player, and only future quick reactions may overlay the picture.",
+      "**Don't** substitute the palette, Plus Jakarta Sans or the two-circle logo; they are the author's decisions."
+    ]
+  }
+}
