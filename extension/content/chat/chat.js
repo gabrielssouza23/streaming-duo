@@ -90,11 +90,10 @@
   function mark(cls) {
     return s(
       "svg",
-      { viewBox: "0 0 40 28", class: cls, "aria-hidden": "true", focusable: "false" },
-      s("circle", { class: "mark-me", cx: 14, cy: 14, r: 12 }),
-      s("circle", { class: "mark-you", cx: 26, cy: 14, r: 12 }),
-      s("path", { class: "mark-lens", d: "M20 3.61A12 12 0 0 1 20 24.39A12 12 0 0 1 20 3.61Z" }),
-      s("path", { class: "mark-play", d: "M17.7 10L24.6 14L17.7 18Z" })
+      { viewBox: "24 16 208 224", class: cls, "aria-hidden": "true", focusable: "false" },
+      s("path", { class: "mark-me", d: "M40 16H88V69.86A16 16 0 0 0 72 85.86V170.14A16 16 0 0 0 88 186.14V240H40A16 16 0 0 1 24 224V32A16 16 0 0 1 40 16Z" }),
+      s("path", { class: "mark-you", d: "M96 16H120A112 112 0 0 1 120 240H96V184L168.99 141.86A16 16 0 0 0 168.99 114.14L96 72Z" }),
+      s("path", { class: "mark-play", d: "M92 78.93L164.99 121.07A8 8 0 0 1 164.99 134.93L92 177.07A8 8 0 0 1 80 170.14L80 85.86A8 8 0 0 1 92 78.93Z" })
     );
   }
 

@@ -43,7 +43,8 @@ Feita por um dos dois usuários, para os dois. Servidor próprio que só repassa
 
 - Nome: Streaming Duo (curto: Duo).
 - Idioma: português do Brasil, tom íntimo e direto, de quem fala com a pessoa do lado.
-- Paleta, tipografia (Plus Jakarta Sans, local) e logo (dois círculos sobrepostos, azul e roxo, com um play amarelo na interseção) foram definidos pelo autor no brief da v2. Regra de leitura: azul é "eu", roxo é "a outra pessoa".
+- Paleta e tipografia (Plus Jakarta Sans, local) foram definidas pelo autor no brief da v2. Regra de leitura: azul é "eu", roxo é "a outra pessoa".
+- Logo: o "D de Duo". A haste azul (eu) e o bojo roxo (a outra pessoa) formam um D, e um play amarelo atravessa o vão entre os dois: o que é dos dois é o play. Escolhida pelo autor em 10/11/2026, no lugar dos dois círculos da v2. Arquivos e regras de uso em `docs/logo/`.
 - Nada de gradientes, emojis como ícones ou cards com borda colorida lateral.
 
 ## Evidence on Hand

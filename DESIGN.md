@@ -225,7 +225,7 @@ components:
 
 **Creative North Star: "Two Circles and a Screen"**
 
-Everything reads as two circles and a screen: blue is me, purple is the other person, and the state of the session lives in how those two circles overlap. The world was pinned by the author's brief for v2: the palette, Plus Jakarta Sans (bundled locally) and the logo (two overlapping circles, blue and purple, with a yellow play in the intersection) are user decisions, not suggestions, and are not open to substitution by later passes.
+Everything reads as two circles and a screen: blue is me, purple is the other person, and the state of the session lives in how those two circles overlap. The world was pinned by the author's brief for v2: the palette, Plus Jakarta Sans (bundled locally) and the logo are user decisions, not suggestions, and are not open to substitution by later passes. The logo is the D de Duo: a blue stem (me) and a purple bowl (the other person) form a stencil D, with a yellow play crossing the split between them. The author chose it on 2026-11-10 through the logo-design skill to replace the v2 two-circle mark; masters and usage rules live in docs/logo/.
 
 The system serves two tight surfaces: a 360px extension popup and a 380px chat column docked beside the Netflix player (the player shrinks; the chat never covers the video). Both sit on a near-black ink ground with two stepped surfaces and 1px hairlines, so the video stays the brightest thing on screen. Density is compact but never cramped: a 4px spacing scale, 44px minimum targets, and one solid color field per state at most. It rejects the generic watch-party panel: dark with neon glow and a chat floating over the picture.
 
@@ -274,7 +274,7 @@ A cool ink palette with two saturated person colors and one warm highlight, used
 
 **The Yellow Is an Alarm Bell Rule.** Yellow appears only for HOST, waiting/holding, "em breve" and field errors, always with ink text on the solid fill. If it is not asking for attention, it is not yellow.
 
-**The Lens-Only Rule.** Overlap Indigo exists only where the two circles intersect in the mark and the meter. It is never a UI color.
+**The Lens-Only Rule.** Overlap Indigo exists only where the meter's two circles intersect. It is never a UI color, and the logo does not use it.
 
 ## Typography
 
@@ -321,7 +321,7 @@ Depth is tonal first: ink ground, Surface, Surface Raised, separated by 1px hair
 
 ## Shapes
 
-Soft rounded rectangles and true circles. Controls, fields, the sync block and notices use 12px corners; the invite card uses 16px; small inner pieces (invite-link well, copy button, tab tops) use 8px; kbd keys and ghost posters 6px. Badges, the chat composer field and the jump pill are full pills. Avatars, the send button, the floating button and the meter are circles: the circle is the brand's own form, so person-bearing elements stay round.
+Soft rounded rectangles and true circles. Controls, fields, the sync block and notices use 12px corners; the invite card uses 16px; small inner pieces (invite-link well, copy button, tab tops) use 8px; kbd keys and ghost posters 6px. Badges, the chat composer field and the jump pill are full pills. Avatars, the send button, the floating button and the meter are circles: the circle stands for a person (avatars, the meter), so person-bearing elements stay round.
 
 Chat bubbles are 16px rounded with one 6px corner pointing to the speaker (top right for mine, top left for theirs); continuation bubbles within a group drop the pointer and are fully 16px.
 
@@ -372,7 +372,14 @@ Two r=10 circles in a 56×28 viewBox: blue for me, purple for the room, with an 
 - **Drift:** center distance scales from 22 (2px gap) at 1.5s of drift to 26 (6px gap) at 10s or more, around center 28, no play.
 - **Offline:** 15 / 41, both circles at 45% opacity.
 
-It appears in the popup sync block and the chat header; the static mark (40×28 header lockup, 128px logo) is its synced pose.
+It appears in the popup sync block and the chat header. The circles belong to the meter and to person-bearing elements; the logo is a separate drawing (below).
+
+### Brand Mark (D de Duo)
+A stencil D: the blue stem is me, the purple bowl is the other person, and the yellow play crosses the 1-unit split between them, held off both halves by an even gap. Three drawings, never scaled across their ranges:
+- **Master** (256 grid, mark 168×176): 48px and up, the extension's 48/128 icons, docs. File: `extension/assets/logo.svg`.
+- **Medium cut** (8-unit grid, 1px at 28px tall): 24 to 47px. The popup header and the chat's floating button draw it inline at 26×28.
+- **Small cut** (16-unit grid, 1px at 16px): the 16px toolbar icon only.
+One colour uses the knockout version (the play becomes the D's open counter); white on dark uses a version with gaps opened by one unit. Full kit, lockups and rules: `docs/logo/`.
 
 ## Do's and Don'ts
 
@@ -391,6 +398,6 @@ It appears in the popup sync block and the chat header; the static mark (40×28 
 - **Don't** add glow or zero-offset colored halos to resting elements; colored rings are for keyboard and field focus only.
 - **Don't** put colored stripes on the side of cards or messages.
 - **Don't** use emojis as icons.
-- **Don't** use Overlap Indigo (#161BEF) outside the mark and the meter lens.
+- **Don't** use Overlap Indigo (#161BEF) outside the meter lens.
 - **Don't** put the chat over the video; it docks beside the player, and only future quick reactions may overlay the picture.
-- **Don't** substitute the palette, Plus Jakarta Sans or the two-circle logo; they are the author's decisions.
+- **Don't** substitute the palette, Plus Jakarta Sans or the D de Duo logo; they are the author's decisions.

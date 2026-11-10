@@ -719,9 +719,10 @@ textarea {
   transform: translateY(-50%) scale(1.04);
 }
 
+/* corte médio da logo: 28px de altura deixa a grade de 8 unidades em pixel inteiro */
 .fab-mark {
-  width: 34px;
-  height: 24px;
+  width: 26px;
+  height: 28px;
 }
 
 .mark-me {
@@ -732,15 +733,8 @@ textarea {
   fill: var(--duo-purple);
 }
 
-.mark-lens {
-  fill: var(--duo-overlap);
-}
-
 .mark-play {
   fill: var(--duo-yellow);
-  stroke: var(--duo-yellow);
-  stroke-width: 1.2;
-  stroke-linejoin: round;
 }
 
 .fab-badge {

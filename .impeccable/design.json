@@ -525,7 +525,7 @@
   ],
   "narrative": {
     "northStar": "Two Circles and a Screen",
-    "overview": "Everything reads as two circles and a screen: blue is me, purple is the other person, and the state of the session lives in how those two circles overlap. The world was pinned by the author's brief for v2: the palette, Plus Jakarta Sans (bundled locally) and the logo (two overlapping circles, blue and purple, with a yellow play in the intersection) are user decisions, not suggestions, and are not open to substitution by later passes.\n\nThe system serves two tight surfaces: a 360px extension popup and a 380px chat column docked beside the Netflix player (the player shrinks; the chat never covers the video). Both sit on a near-black ink ground with two stepped surfaces and 1px hairlines, so the video stays the brightest thing on screen. Density is compact but never cramped: a 4px spacing scale, 44px minimum targets, and one solid color field per state at most. It rejects the generic watch-party panel: dark with neon glow and a chat floating over the picture.\n\nColor is semantic before it is decorative. A glance must answer \"who did what\" and \"are we together\": blue marks me and my actions, purple marks the other person and the room, yellow is reserved for the few things that need attention, and neutrals carry everything else.",
+    "overview": "Everything reads as two circles and a screen: blue is me, purple is the other person, and the state of the session lives in how those two circles overlap. The world was pinned by the author's brief for v2: the palette, Plus Jakarta Sans (bundled locally) and the logo are user decisions, not suggestions, and are not open to substitution by later passes. The logo is the D de Duo: a blue stem (me) and a purple bowl (the other person) form a stencil D, with a yellow play crossing the split between them. The author chose it on 2026-11-10 through the logo-design skill to replace the v2 two-circle mark; masters and usage rules live in docs/logo/.\n\nThe system serves two tight surfaces: a 360px extension popup and a 380px chat column docked beside the Netflix player (the player shrinks; the chat never covers the video). Both sit on a near-black ink ground with two stepped surfaces and 1px hairlines, so the video stays the brightest thing on screen. Density is compact but never cramped: a 4px spacing scale, 44px minimum targets, and one solid color field per state at most. It rejects the generic watch-party panel: dark with neon glow and a chat floating over the picture.\n\nColor is semantic before it is decorative. A glance must answer \"who did what\" and \"are we together\": blue marks me and my actions, purple marks the other person and the room, yellow is reserved for the few things that need attention, and neutrals carry everything else.",
     "keyCharacteristics": [
       "Ink ground (#0B0D17) with two surface steps and 1px hairlines; no gradients anywhere.",
       "Person-coded color: blue = me, purple = the other person / the room, yellow = highlight with dark text.",
@@ -547,7 +547,7 @@
       },
       {
         "name": "The Lens-Only Rule",
-        "body": "Overlap Indigo exists only where the two circles intersect in the mark and the meter. It is never a UI color.",
+        "body": "Overlap Indigo exists only where the meter's two circles intersect. It is never a UI color, and the logo does not use it.",
         "section": "colors"
       },
       {
@@ -581,9 +581,9 @@
       "**Don't** add glow or zero-offset colored halos to resting elements; colored rings are for keyboard and field focus only.",
       "**Don't** put colored stripes on the side of cards or messages.",
       "**Don't** use emojis as icons.",
-      "**Don't** use Overlap Indigo (#161BEF) outside the mark and the meter lens.",
+      "**Don't** use Overlap Indigo (#161BEF) outside the meter lens.",
       "**Don't** put the chat over the video; it docks beside the player, and only future quick reactions may overlay the picture.",
-      "**Don't** substitute the palette, Plus Jakarta Sans or the two-circle logo; they are the author's decisions."
+      "**Don't** substitute the palette, Plus Jakarta Sans or the D de Duo logo; they are the author's decisions."
     ]
   }
 }

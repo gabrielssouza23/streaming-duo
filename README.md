@@ -48,6 +48,7 @@ extension/
       └─ chat.css
 docs/
   demo.gif
+  logo/                 # logo D de Duo: SVGs, cortes pequenos, prancha e regras de uso
 PRODUCT.md, DESIGN.md   # contexto de produto e sistema visual
 ```
 
