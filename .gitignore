@@ -2,3 +2,8 @@ node_modules/
 .env
 extension.zip
 .impeccable/review/
+
+# exploração de logo: folhas de teste com logos de terceiros (só estudo, não versionar)
+docs/logo/concepts/preview.html
+docs/logo/concepts/renders/preview-full.png
+docs/logo/concepts/renders/shelf.png

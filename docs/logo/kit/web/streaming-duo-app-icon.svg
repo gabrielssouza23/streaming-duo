@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Streaming Duo logo</title><rect width="256" height="256" rx="57.6" fill="#0B0D17"/><g transform="translate(37.25 37.25) scale(0.709)">
+<title id="title">Streaming Duo logo (corte para 16 px)</title>
+<g id="symbol">
+<path id="me" fill="#2E5BEF" d="M32 16H80V48A16 16 0 0 0 64 64V192A16 16 0 0 0 80 208V240H32A16 16 0 0 1 16 224V32A16 16 0 0 1 32 16Z"/>
+<path id="you" fill="#7B4DFF" d="M96 16H128A112 112 0 0 1 128 240H96V201.24L198.85 141.86A16 16 0 0 0 198.85 114.14L96 54.76Z"/>
+<path id="play" fill="#FFC93C" d="M80 64L190.85 128L80 192Z"/>
+</g>
+</g></svg>

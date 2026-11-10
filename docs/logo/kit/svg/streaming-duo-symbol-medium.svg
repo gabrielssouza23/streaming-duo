@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">Streaming Duo logo (corte para 24–48 px)</title>
+<g id="symbol">
+<path id="me" fill="#2E5BEF" d="M40 16H88V69.86A16 16 0 0 0 72 85.86V170.14A16 16 0 0 0 88 186.14V240H40A16 16 0 0 1 24 224V32A16 16 0 0 1 40 16Z"/>
+<path id="you" fill="#7B4DFF" d="M96 16H120A112 112 0 0 1 120 240H96V184L168.99 141.86A16 16 0 0 0 168.99 114.14L96 72Z"/>
+<path id="play" fill="#FFC93C" d="M92 78.93L164.99 121.07A8 8 0 0 1 164.99 134.93L92 177.07A8 8 0 0 1 80 170.14L80 85.86A8 8 0 0 1 92 78.93Z"/>
+</g>
+</svg>

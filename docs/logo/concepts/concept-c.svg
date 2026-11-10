@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+<title id="t">Streaming Duo: D de Duo</title>
+<defs>
+  <mask id="c-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+    <rect width="256" height="256" fill="#fff"/>
+    <path d="M95 87.2L156.67 122.8A6 6 0 0 1 156.67 133.2L95 168.8A6 6 0 0 1 86 163.61L86 92.39A6 6 0 0 1 95 87.2Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/>
+  </mask>
+</defs>
+<g mask="url(#c-cut)">
+  <path d="M56 40H96V216H56A12 12 0 0 1 44 204V52A12 12 0 0 1 56 40Z" fill="#2E5BEF"/>
+  <path d="M104 40H124A88 88 0 0 1 124 216H104Z" fill="#7B4DFF"/>
+</g>
+<path d="M95 87.2L156.67 122.8A6 6 0 0 1 156.67 133.2L95 168.8A6 6 0 0 1 86 163.61L86 92.39A6 6 0 0 1 95 87.2Z" fill="#FFC93C"/>
+</svg>
