@@ -13,6 +13,9 @@ const rooms = new Map();
 // ws -> { roomId, name }
 const clients = new Map();
 
+const HOLD_TIMEOUT = 10000; // máximo que a sala espera alguém carregar
+const BUFFERING_COOLDOWN = 30000; // depois de um timeout, ignora quem travou por 30s
+
 function formatMsg(msg) {
   return JSON.stringify(msg)
 }
@@ -21,7 +24,11 @@ function createRoom(roomId, hostWs) {
   return {
     members: new Set([hostWs]),
     host: hostWs,
-    lastState: null
+    lastState: null,
+    buffering: new Set(), // quem está carregando agora
+    held: false,
+    holdTimer: null,
+    bufferingCooldown: new Map(), // ws -> até quando ignorar os buffering dele          // a sala está segurada esperando alguém?
   }
 }
 
@@ -52,11 +59,13 @@ const handlers = {
   join: handleJoin,
   chat: handleChat,
   state: handleState,
+  buffering: handleBuffering,
 };
 
 function estimateState(room) {
   const s = room.lastState;
   if (!s) return null;
+  if (room.held) return { playing: false, time: s.time }
   if (!s.playing) return s;
 
   const elapsed = Date.now() - s.updatedAt;
@@ -144,7 +153,59 @@ function handleState(ws, msg) {
 
   room.lastState = { playing, time, updatedAt: Date.now() };
 
+  if (room.held) {
+    send(ws, { type: "hold" }); // sala segurada: guarda a intenção, mas ninguém anda ainda
+    return;
+  }
+
   broadcast(room, { type: "state", playing, time, from: client.name }, ws);
+}
+
+function holdRoom(room) {
+  if (room.lastState) {
+    const estimated = estimateState(room);
+    room.lastState = { ...estimated, updatedAt: Date.now() };
+  }
+  room.held = true;
+  broadcast(room, { type: "hold" });
+
+  room.holdTimer = setTimeout(() => {
+    // esperou demais: quem ainda está carregando fica de castigo por um tempo
+    const until = Date.now() + BUFFERING_COOLDOWN;
+    for (const ws of room.buffering) room.bufferingCooldown.set(ws, until);
+
+    room.buffering.clear();
+    releaseRoom(room);
+  }, HOLD_TIMEOUT);
+}
+
+function releaseRoom(room) {
+  clearTimeout(room.holdTimer); // primeira coisa, antes de qualquer return
+  room.holdTimer = null;
+  room.held = false;
+  if (!room.lastState) return;
+  room.lastState.updatedAt = Date.now();
+  const { playing, time } = room.lastState;
+  broadcast(room, { type: "state", playing, time, from: "sync" });
+}
+
+function handleBuffering(ws, msg) {
+  const client = clients.get(ws);
+  if (!client) return;
+  const room = rooms.get(client.roomId);
+  if (!room) return;
+  
+  const cooldownUntil = room.bufferingCooldown.get(ws) ?? 0;
+  if (msg.value && Date.now() < cooldownUntil) return; // ainda de castigo: não segura a sala
+
+  if (msg.value) room.buffering.add(ws);
+  else room.buffering.delete(ws);
+
+  // transição: ninguém carregava → alguém começou
+  if (!room.held && room.buffering.size > 0) holdRoom(room);
+
+  // transição: alguém carregava → ninguém mais
+  if (room.held && room.buffering.size === 0) releaseRoom(room);
 }
 
 function handleLeave(ws) {
@@ -157,11 +218,15 @@ function handleLeave(ws) {
   if (!room) return;
 
   room.members.delete(ws);
+  room.buffering.delete(ws);
+  room.bufferingCooldown.delete(ws); // junto com o room.buffering.delete(ws)
+  if (room.held && room.buffering.size === 0) releaseRoom(room);
 
   // sala vazia -> apaga e acabou
   if (room.members.size === 0) {
     rooms.delete(client.roomId);
     console.log("sala apagada:", client.roomId, "| salas:", rooms.size);
+    clearTimeout(room.holdTimer);
     return;
   }
 
