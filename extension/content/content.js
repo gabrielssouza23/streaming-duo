@@ -1,13 +1,13 @@
 console.log("[watch-party] content carregado");
 
 const SERVER_URL = "wss://streaming-duo.onrender.com/";
+const clientId = crypto.randomUUID(); // um por aba, sobrevive às reconexões
 
 let ws = null;
 let roomId = null;
 let myName = null;
 let isHost = false;
 let ignoreReportsUntil = 0
-
 // estado da sala só para exibir no popup e no chat (não participa da sincronização)
 let members = [];         // nomes na ordem do servidor; o primeiro é o host
 let hostName = null;
@@ -35,8 +35,12 @@ window.addEventListener("message", (event) => {
     noteLocalSent(msg);
   }
 
-  if (msg.action === "heartbeat" && isHost) {
+  if (msg.action === "heartbeat" && isHost && !held) {
     toServer({ type: "state", playing: msg.playing, time: msg.time });
+  }
+  
+  if (msg.action === "buffering") {
+    toServer({ type: "buffering", value: msg.value });
   }
 });
 
@@ -69,16 +73,20 @@ function handleServerMessage(event) {
     isHost = true;
   }
 
+  if (msg.type === "hold") {
+    toPage("hold");
+  }
+
   if (msg.type === "state") {
     toPage("apply", { playing: msg.playing, time: msg.time });
   }
 
   if (msg.type === "error" && roomId) {
     if (msg.code === "ROOM_NOT_FOUND") {
-      toServer({ type: "create", roomId, name: myName }); // servidor reiniciou: recria com o mesmo ID
+      toServer({ type: "create", roomId, name: myName, clientId }); // servidor reiniciou: recria com o mesmo ID
     }
     if (msg.code === "ROOM_EXISTS") {
-      toServer({ type: "join", roomId, name: myName });   // alguém recriou primeiro: entra
+      toServer({ type: "join", roomId, name: myName, clientId });   // alguém recriou primeiro: entra
     }
   }
 
@@ -105,7 +113,7 @@ function connect(onOpen) {
 
 function scheduleReconnect() {
   setTimeout(() => {
-    connect(() => toServer({ type: "join", roomId, name: myName }));
+    connect(() => toServer({ type: "join", roomId, name: myName, clientId }));
     if (reconnectDelay < 10000) reconnectDelay = Math.min(reconnectDelay * 2, 10000);
   }, reconnectDelay)
 }
@@ -129,7 +137,7 @@ function trackRoom(msg, socket) {
     case "joined":
       joinedSocket = socket;
       members = [...msg.members];
-      hostName = msg.members[0] ?? null; // o servidor lista o host primeiro
+      hostName = msg.host ?? msg.members[0] ?? null;
       held = false;
       if (msg.state) roomPlayback = { playing: msg.state.playing, time: msg.state.time, at: Date.now() };
       break;
@@ -257,7 +265,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!roomId) {
     roomId = crypto.randomUUID().slice(0, 8);
     myName = msg.name;
-    connect(() => toServer({ type: "create", roomId, name: myName }));
+    connect(() => toServer({ type: "create", roomId, name: myName, clientId }));
   }
 
   const link = `${location.origin}${location.pathname}?wp=${roomId}`;
@@ -272,6 +280,6 @@ if (inviteRoom) {
   chrome.storage.local.get("name").then(({ name }) => {
     roomId = inviteRoom;
     myName = name || "Convidado";
-    connect(() => toServer({ type: "join", roomId, name: myName }));
+    connect(() => toServer({ type: "join", roomId, name: myName, clientId }));
   });
 }

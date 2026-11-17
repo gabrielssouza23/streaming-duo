@@ -32,8 +32,16 @@ function createRoom(roomId, hostWs) {
   }
 }
 
-function registerClient(ws, roomId, name) {
-  clients.set(ws, { roomId, name })
+function registerClient(ws, roomId, name, clientId) {
+  clients.set(ws, { roomId, name, clientId })
+}
+
+function findByClientId(room, clientId) {
+  if (!clientId) return null;
+  for (const member of room.members) {
+    if (clients.get(member)?.clientId === clientId) return member;
+  }
+  return null;
 }
 
 function disconnectClient(ws) {
@@ -73,7 +81,7 @@ function estimateState(room) {
 }
 
 function handleCreate(ws, msg) {
-  const { roomId, name } = msg;
+  const { roomId, name, clientId } = msg;
 
   if (!roomId || !name) {
     return send(ws, { type: "error", reason: "roomId e name são obrigatórios" });
@@ -86,21 +94,22 @@ function handleCreate(ws, msg) {
   const room = createRoom(roomId, ws)
   rooms.set(roomId, room)
 
-  registerClient(ws, roomId, name)
+  registerClient(ws, roomId, name, clientId)
 
   send(ws, {
     type: "joined",
     roomId,
     members: [name],
     state: room.lastState,
-    isHost: true
+    isHost: true,
+    host: clients.get(room.host)?.name
   })
 
   console.log("salas:", rooms.size);
 }
 
 function handleJoin(ws, msg) {
-  const { roomId, name } = msg;
+  const { roomId, name, clientId } = msg;
 
   if (!roomId || !name) {
     return send(ws, { type: "error", reason: "roomId e name são obrigatórios" });
@@ -108,16 +117,37 @@ function handleJoin(ws, msg) {
 
   const room = rooms.get(roomId);
   if (!room) {
-    return send(ws, { type: "error", code: "ROOM_NOT_FOUND", reason: "Sala não existe" })
+    return send(ws, { type: "error", code: "ROOM_NOT_FOUND", reason: "Sala não existe" });
   }
 
-  room.members.add(ws)
-  registerClient(ws, roomId, name)
+  // é a mesma aba voltando? troca a conexão fantasma pela nova
+  const ghost = findByClientId(room, clientId);
+  if (ghost) {
+    room.members.delete(ghost);
+    room.buffering.delete(ghost);
+    room.bufferingCooldown.delete(ghost);
+    if (room.host === ghost) room.host = ws; // herda o posto de host
+    disconnectClient(ghost);                 // ANTES do terminate (explico abaixo)
+    ghost.terminate();
+    if (room.held && room.buffering.size === 0) releaseRoom(room);
+  }
+
+  room.members.add(ws);
+  registerClient(ws, roomId, name, clientId);
 
   const names = [...room.members].map((member) => clients.get(member).name);
 
-  send(ws, { type: "joined", roomId, members: names, state: estimateState(room), isHost: false });
-  broadcast(room, { type: "member", name, action: "joined" }, ws)
+  send(ws, {
+    type: "joined",
+    roomId,
+    members: names,
+    state: estimateState(room),
+    isHost: room.host === ws, // não é mais false fixo
+  });
+
+  if (!ghost) {
+    broadcast(room, { type: "member", name, action: "joined" }, ws); // reconexão não é "entrou"
+  }
 }
 
 function handleChat(ws, msg) {

@@ -25,6 +25,20 @@ function getState() {
   return { playing, time }
 }
 
+
+// buffering: avisa quando o vídeo trava pra carregar e quando volta
+let isBuffering = false;
+
+function reportBuffering(value) {
+  if (value === isBuffering) return; // só avisa quando MUDA
+  isBuffering = value;
+  toContent("buffering", { value });
+}
+
+document.addEventListener("waiting", () => reportBuffering(true), true);
+document.addEventListener("canplay", () => reportBuffering(false), true);
+document.addEventListener("playing", () => reportBuffering(false), true);
+
 function expectedTimeNow() {
   if (!expected) return null;
   if (!expected.playing) return expected.time;           // pausado: o tempo não andou
@@ -72,6 +86,10 @@ window.addEventListener("message", (event) => {
         player.play();
       }
       break;
+    case "hold":
+      expected = { playing: false, time: player.getCurrentTime(), at: Date.now() };
+      player.pause();
+      break;
     default:
       console.warn("Action desconhecida")
       break;
@@ -85,8 +103,8 @@ function toContent(action, data = {}) {
 
 function reportState() {
   const state = getState();
-  if (!state) return; 
-  
+  if (!state) return;
+
   if (isEcho(state)) return;
 
   expected = null;
