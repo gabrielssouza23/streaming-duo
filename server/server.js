@@ -143,6 +143,7 @@ function handleJoin(ws, msg) {
     members: names,
     state: estimateState(room),
     isHost: room.host === ws, // não é mais false fixo
+    host: clients.get(room.host)?.name,
   });
 
   if (!ghost) {
