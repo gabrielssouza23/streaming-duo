@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Streaming Duo",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "description": "Assistir Netflix junto",
   "icons": {
     "16": "assets/icons/icon-16.png",
@@ -18,8 +18,7 @@
     }
   },
   "permissions": [
-    "storage",
-    "activeTab"
+    "storage"
   ],
   "content_scripts": [
     {
@@ -36,8 +35,14 @@
         "https://www.netflix.com/*"
       ],
       "js": [
-        "content/content.js",
-        "content/chat/chat.js"
+        "content/state.js",
+        "content/connection.js",
+        "content/page-bridge.js",
+        "content/room-tracking.js",
+        "content/chat-bridge.js",
+        "content/popup-api.js",
+        "content/chat/chat.js",
+        "content/main.js"
       ]
     }
   ],
