@@ -1,8 +1,8 @@
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-  if(!msg.type) return
+  if (!msg.type) return
 
-  switch(msg.type){
-    case "get=status":
+  switch (msg.type) {
+    case "get-status":
       sendResponse(getStatus());
       break;
     case "leave-room":
@@ -17,8 +17,6 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 
 
 function createRoom(msg, sendResponse) {
-  if (msg.type !== "create-room") return;
-
   if (!location.pathname.startsWith("/watch")) {
     sendResponse({ error: "Abra um episódio primeiro." });
     return;
@@ -30,6 +28,5 @@ function createRoom(msg, sendResponse) {
     connect(() => toServer({ type: "create", roomId, name: myName, clientId }));
   }
 
-  const link = `${location.origin}${location.pathname}?wp=${roomId}`;
-  sendResponse({ link });
+  sendResponse({ link: inviteLink() });
 };
