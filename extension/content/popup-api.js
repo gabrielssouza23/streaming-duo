@@ -11,12 +11,13 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       break;
     case "create-room":
       createRoom(msg, sendResponse)
+      break;
   }
 })
 
 
 
-function createRoom(msg, sendResponse) {
+function handleCreateRoom(msg, sendResponse) {
   if (!location.pathname.startsWith("/watch")) {
     sendResponse({ error: "Abra um episódio primeiro." });
     return;
