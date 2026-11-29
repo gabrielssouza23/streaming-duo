@@ -1,14 +1,22 @@
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-  if (msg.type === "get-status") {
-    sendResponse(getStatus());
-  }
-  if (msg.type === "leave-room") {
-    leaveRoom();
-    sendResponse(getStatus());
-  }
-});
+  if(!msg.type) return
 
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  switch(msg.type){
+    case "get=status":
+      sendResponse(getStatus());
+      break;
+    case "leave-room":
+      leaveRoom();
+      sendResponse(getStatus());
+      break;
+    case "create-room":
+      createRoom(msg, sendResponse)
+  }
+})
+
+
+
+function createRoom(msg, sendResponse) {
   if (msg.type !== "create-room") return;
 
   if (!location.pathname.startsWith("/watch")) {
@@ -24,4 +32,4 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   const link = `${location.origin}${location.pathname}?wp=${roomId}`;
   sendResponse({ link });
-});
+};
