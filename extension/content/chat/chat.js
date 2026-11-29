@@ -169,7 +169,7 @@
         });
         document.fonts.add(face);
       } catch (err) {
-        console.warn("[watch-party] fonte não carregou:", err);
+        console.warn("[streaming-duo] fonte não carregou:", err);
       }
     }
   }
@@ -291,7 +291,7 @@
     try {
       await applySheets();
     } catch (err) {
-      console.warn("[watch-party] CSS do chat não carregou:", err);
+      console.warn("[streaming-duo] CSS do chat não carregou:", err);
     }
     if (host !== mine) return; // saiu da sala enquanto carregava
     host.style.removeProperty("display");

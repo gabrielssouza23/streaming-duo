@@ -2,13 +2,13 @@ function toServer(msg) {
   if (ws?.readyState === WebSocket.OPEN) {
     ws.send(JSON.stringify(msg));
   } else {
-    console.warn("[watch-party] não enviado, ws:", ws?.readyState, msg.type);
+    console.warn("[streaming-duo] não enviado, ws:", ws?.readyState, msg.type);
   }
 }
 
 function handleServerMessage(event) {
   const msg = JSON.parse(event.data);
-  console.log("[watch-party] servidor:", msg);
+  console.log("[streaming-duo] servidor:", msg);
   trackRoom(msg, event.target);
 
   if (msg.type === "joined") {
@@ -47,15 +47,17 @@ function handleServerMessage(event) {
 
 
 function connect(onOpen) {
-  ws = new WebSocket(SERVER_URL);
+  const socket = new WebSocket(SERVER_URL)
+  ws = socket;
   ws.addEventListener("open", () => {
-    console.log("[watch-party] conectado ao servidor");
+    console.log("[streaming-duo] conectado ao servidor");
     reconnectDelay = 1000;
     onOpen();
   });
   ws.addEventListener("message", handleServerMessage);
   ws.addEventListener("close", () => {
-    console.log("[watch-party] desconectado");
+    if (ws !== socket) return;
+    console.log("[streaming-duo] desconectado");
     ws = null;
     isHost = false;
     if (roomId) scheduleReconnect(); // estava numa sala: tenta voltar
@@ -63,8 +65,9 @@ function connect(onOpen) {
 }
 
 function scheduleReconnect() {
-  setTimeout(() => {
+  clearTimeout(reconnectTimer);
+  reconnectTimer = setTimeout(() => {
     connect(() => toServer({ type: "join", roomId, name: myName, clientId }));
-    if (reconnectDelay < 10000) reconnectDelay = Math.min(reconnectDelay * 2, 10000);
+    reconnectDelay = Math.min(reconnectDelay * 2, 10000);
   }, reconnectDelay)
 }

@@ -1,4 +1,4 @@
-console.log("[watch-party] page carregado");
+console.log("[streaming-duo] page carregado");
 let expected = null; // { playing, time, at } — o estado que o último apply deveria produzir
 
 function getPlayer() {
@@ -8,7 +8,7 @@ function getPlayer() {
   const ids = videoPlayer.getAllPlayerSessionIds();
   const sessionId = ids.find(id => id.startsWith("watch")) ?? ids[0];
   if (!sessionId) {
-    console.warn("[watch-party] nenhuma sessão de player:", ids);
+    console.warn("[streaming-duo] nenhuma sessão de player:", ids);
     return null;
   }
 
@@ -61,7 +61,7 @@ window.addEventListener("message", (event) => {
   if (msg?.source !== "watch-party-content") return;      // só as suas
 
   const player = getPlayer();
-  if (!player) return console.warn("[watch-party] nenhum player ativo");
+  if (!player) return console.warn("[streaming-duo] nenhum player ativo");
 
   switch (msg.action) {
     case "play":

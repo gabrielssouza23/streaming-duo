@@ -85,6 +85,7 @@ function getStatus() {
 }
 
 function leaveRoom() {
+  clearTimeout(reconnectTimer);
   roomId = null; // sem sala: o close não agenda reconexão
   members = [];
   hostName = null;

@@ -1,4 +1,4 @@
-console.log("[watch-party] content carregado");
+console.log("[streaming-duo] content carregado");
 
 const inviteRoom = new URLSearchParams(location.search).get("wp");
 
