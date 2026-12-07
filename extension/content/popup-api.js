@@ -10,7 +10,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       sendResponse(getStatus());
       break;
     case "create-room":
-      createRoom(msg, sendResponse)
+      handleCreateRoom(msg, sendResponse);
       break;
   }
 })
@@ -30,4 +30,4 @@ function handleCreateRoom(msg, sendResponse) {
   }
 
   sendResponse({ link: inviteLink() });
-};
+}
