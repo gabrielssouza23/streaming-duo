@@ -23,7 +23,7 @@ export function handleState(ws, msg) {
     return;
   }
 
-  broadcast(room, { type: "state", playing, time, from: client.name }, ws);
+  broadcast(room, { type: "state", playing, time, from: client.name }, { author: ws });
 }
 
 

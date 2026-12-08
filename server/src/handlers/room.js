@@ -69,7 +69,7 @@ export function handleJoin(ws, msg) {
   });
 
   if (!ghost) {
-    broadcast(room, { type: "member", name, action: "joined" }, ws); // reconexão não é "entrou"
+    broadcast(room, { type: "member", name, action: "joined" }, { except: ws }); // reconexão não é "entrou"
   }
 }
 

@@ -64,17 +64,6 @@ window.addEventListener("message", (event) => {
   if (!player) return console.warn("[streaming-duo] nenhum player ativo");
 
   switch (msg.action) {
-    case "play":
-      player.play()
-      break;
-    case "pause":
-      player.pause()
-      break;
-    case "seek":
-      if (typeof msg.time === "number") {
-        player.seek(msg.time)
-      }
-      break;
     case "apply":
       expected = { playing: msg.playing, time: msg.time, at: Date.now() };
       if (typeof msg.time === "number" && Math.abs(player.getCurrentTime() - msg.time) > 1500) {

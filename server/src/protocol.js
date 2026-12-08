@@ -5,9 +5,9 @@ export function send(ws, msg) {
   ws.send(JSON.stringify(msg));
 }
 
-export function broadcast(room, msg, exceptWs) {
+export function broadcast(room, msg, { except = null, author = null} = {}) {
   for (const member of room.members) {
-    if (member === exceptWs) continue;
-    send(member, msg);
+    if (member === except) continue;
+    send(member, author ? {...msg, self: member === author }: msg);
   }
 }
