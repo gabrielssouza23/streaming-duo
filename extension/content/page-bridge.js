@@ -8,6 +8,7 @@ window.addEventListener("message", (event) => {
   if (msg?.source !== "watch-party-page") return;
 
   trackLocal(msg);
+  if (!roomId) return; // fora de uma sala: nada vai para o servidor
 
   if (msg.action === "state") {
     if (Date.now() < ignoreReportsUntil) return; // ainda na janela de entrada

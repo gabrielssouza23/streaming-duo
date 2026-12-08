@@ -27,7 +27,16 @@ Eu e minha namorada já usávamos uma extensão pronta para assistir séries jun
 
 ```
 server/
-  server.js             # salas, protocolo e repasse de mensagens
+├─ src/
+│  ├─ index.js          # sobe o servidor na PORT
+│  ├─ app.js            # HTTP (/health) + WebSocket, despacha cada mensagem
+│  ├─ handlers/         # room (create/join/leave), playback (state/buffering), chat
+│  ├─ rooms.js          # salas e clientes em memória
+│  ├─ barrier.js        # hold: segura a sala enquanto alguém carrega
+│  ├─ heartbeat.js      # derruba conexões mortas
+│  ├─ protocol.js       # send / broadcast
+│  └─ config.js
+└─ test/                # npm test
 extension/
 ├─ manifest.json
 ├─ assets/
@@ -42,7 +51,13 @@ extension/
 │  └─ popup.js          # criar sala, convite, membros, sincronia, sair
 └─ content/
    ├─ page.js           # controle do player (contexto da página)
-   ├─ content.js        # ponte entre página e servidor (contexto isolado)
+   ├─ state.js          # ┐ content script (contexto isolado), carregado nesta ordem:
+   ├─ connection.js     # │ estado, WebSocket e reconexão,
+   ├─ page-bridge.js    # │ ponte com o page.js,
+   ├─ room-tracking.js  # │ estado da sala para popup/chat, sair da sala,
+   ├─ chat-bridge.js    # │ ponte com o chat (duoBridge),
+   ├─ popup-api.js      # │ mensagens do popup,
+   ├─ main.js           # ┘ entra na sala se a URL tem ?wp=
    └─ chat/
       ├─ chat.js        # chat lateral em Shadow DOM, ao lado do player
       └─ chat.css
@@ -149,11 +164,12 @@ Dois mapas formam todo o estado:
 ```bash
 cd server
 npm install
-npm start          # ou: node --watch server.js
+npm start          # ou: node --watch src/index.js
+npm test
 ```
 
 **Extensão**
-1. Em `extension/content.js`, aponte `SERVER_URL` para `ws://localhost:8080`.
+1. Em `extension/content/state.js`, aponte `SERVER_URL` para `ws://localhost:8080`.
 2. Abra `chrome://extensions` e ative o **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação** e selecione a pasta `extension/`.
 4. Ao abrir a Netflix, permita o acesso à rede local quando o Chrome pedir (necessário só com o servidor em `localhost`).
