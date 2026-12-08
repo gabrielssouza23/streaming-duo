@@ -1,3 +1,7 @@
+import { HOLD_TIMEOUT, BUFFERING_COOLDOWN } from "./config.js";
+import { broadcast } from "./protocol.js";
+import { estimateState } from "./rooms.js";
+
 export function holdRoom(room) {
   if (room.lastState) {
     const estimated = estimateState(room);

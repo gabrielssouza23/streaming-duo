@@ -15,3 +15,4 @@ let localPlayback = null; // { playing, time, at }: último estado do player des
 let roomPlayback = null;  // { playing, time, at }: último estado combinado da sala
 
 let reconnectDelay = 1000;
+let reconnectTimer = null;

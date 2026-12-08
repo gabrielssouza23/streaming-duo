@@ -15,5 +15,5 @@ export function handleChat(ws, msg) {
   const room = rooms.get(client.roomId);
   if (!room) return;
 
-  broadcast(room, { type: "chat", text, from: client.name, at: Date.now() }, { excepct: ws });
+  broadcast(room, { type: "chat", text, from: client.name, at: Date.now() }, { except: ws });
 }
